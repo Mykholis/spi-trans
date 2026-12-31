@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPI Trans (Surya Power Trans) | Towing 24 Jam &amp; Rental Alat Berat</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Konfigurasi Tailwind Custom Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#172033',
+                            900: '#0F172A',
+                            950: '#0B1120',
+                        },
+                        emergency: {
+                            500: '#EF4444',
+                            600: '#DC2626',
+                            700: '#B91C1C',
+                        },
+                        amberx: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94A3B8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #DC2626;
+        }
+
+        /* Pola Grid Halus untuk Hero */
+        .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Pola Garis Diagonal Halus untuk CTA Banner */
+        .bg-diagonal-stripes {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.03),
+                rgba(255, 255, 255, 0.03) 12px,
+                transparent 12px,
+                transparent 24px
+            );
+        }
+
+        /* Efek Glow Merah Bercahaya */
+        .glow-red {
+            box-shadow: 0 0 25px -4px rgba(239, 68, 68, 0.55), 0 8px 20px -6px rgba(220, 38, 38, 0.4);
+        }
+        .glow-red:hover {
+            box-shadow: 0 0 32px -2px rgba(239, 68, 68, 0.75), 0 12px 24px -6px rgba(220, 38, 38, 0.5);
+        }
+
+        /* Animasi Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Transisi Filter Portofolio */
+        .portfolio-item {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .portfolio-item.hidden-item {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-[#F1F5F9] text-slate-800 font-sans antialiased selection:bg-emergency-600 selection:text-white overflow-x-hidden">
+
+    <!-- ==========================================
+         1. STICKY GLASSMORPHISM NAVBAR
+    =========================================== -->
+    <header class="sticky top-0 z-50 w-full bg-navy-950/85 backdrop-blur-xl border-b border-white/10 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Kiri: Logo SPI Trans (Badge Merah-Putih Tegas) -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="relative flex items-center justify-center w-11 h-11 rounded-xl bg-emergency-600 text-white shadow-lg shadow-emergency-600/30 border border-white/20 group-hover:scale-105 transition-transform duration-300">
+                        <i data-lucide="truck" class="w-6 h-6"></i>
+                        <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-amberx-500 border-2 border-navy-950"></span>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-1.5 leading-none">
+                            <span class="text-xl font-extrabold tracking-tight text-white">SPI</span>
+                            <span class="text-xs font-extrabold tracking-wider bg-white text-navy-950 px-1.5 py-0.5 rounded uppercase">TRANS</span>
+                        </div>
+                        <span class="text-[10px] font-semibold tracking-widest text-slate-400 uppercase mt-1">
+                            Surya Power Trans
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Tengah: Menu Ringkas Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#tentang" class="text-sm font-semibold text-slate-300 hover:text-white transition-colors">Tentang Kami</a>
+                    <a href="#layanan" class="text-sm font-semibold text-slate-300 hover:text-white transition-colors">Layanan</a>
+                    <a href="#portofolio" class="text-sm font-semibold text-slate-300 hover:text-white transition-colors">Portofolio</a>
+                    <a href="#faq" class="text-sm font-semibold text-slate-300 hover:text-white transition-colors">FAQ</a>
+                    <a href="#blog" class="text-sm font-semibold text-slate-300 hover:text-white transition-colors">Blog</a>
+                </nav>
+
+                <!-- Kanan: Tombol CTA Merah Bercahaya (Glow) -->
+                <div class="hidden md:flex items-center">
+                    <a href="tel:0882000200812" class="inline-flex items-center gap-2.5 bg-emergency-600 hover:bg-emergency-500 text-white text-sm font-extrabold px-5 py-2.5 rounded-xl glow-red transition-all duration-300 hover:-translate-y-0.5">
+                        <i data-lucide="phone-call" class="w-4 h-4 animate-pulse"></i>
+                        <span>0882-0002-00812</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <div class="flex md:hidden">
+                    <button id="mobile-menu-btn" type="button" class="p-2.5 rounded-xl text-white hover:bg-white/10 focus:outline-none" aria-label="Buka Menu">
+                        <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
+                        <i data-lucide="x" class="w-6 h-6 hidden" id="close-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-950/95 backdrop-blur-xl border-t border-white/10 transition-all duration-300">
+            <div class="px-4 pt-3 pb-6 space-y-2">
+                <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-white/10 hover:text-white">Tentang Kami</a>
+                <a href="#layanan" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-white/10 hover:text-white">Layanan</a>
+                <a href="#portofolio" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-white/10 hover:text-white">Portofolio</a>
+                <a href="#faq" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-white/10 hover:text-white">FAQ</a>
+                <a href="#blog" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-white/10 hover:text-white">Blog</a>
+                <a href="#estimasi" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-amberx-400 hover:bg-white/10">Form Estimasi Cepat</a>
+                <div class="pt-3 mt-2 border-t border-white/10">
+                    <a href="tel:0882000200812" class="w-full inline-flex items-center justify-center gap-2 bg-emergency-600 text-white font-extrabold px-5 py-3.5 rounded-xl glow-red">
+                        <i data-lucide="phone-call" class="w-5 h-5"></i>
+                        <span>0882-0002-00812</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         2. HERO SECTION HIGH-IMPACT
+    =========================================== -->
+    <section class="relative bg-navy-950 bg-grid-pattern overflow-hidden pt-16 pb-36 lg:pt-24 lg:pb-44">
+        <!-- Glowing Orbs Merah & Biru -->
+        <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-emergency-600/25 blur-[110px] pointer-events-none"></div>
+        <div class="absolute top-20 -right-32 w-[28rem] h-[28rem] rounded-full bg-blue-600/20 blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-amberx-500/10 blur-[100px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                    <!-- Sisi Kiri: Copywriting & CTA -->
+                    <div class="lg:col-span-7">
+                        <!-- Badge Animasi Pulse -->
+                        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/15 backdrop-blur-md text-xs sm:text-sm font-bold tracking-wider uppercase text-amberx-400 mb-6">
+                            <span class="relative flex h-2.5 w-2.5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emergency-500"></span>
+                            </span>
+                            <span>SIAGA 24/7 — GRESIK &amp; SURABAYA</span>
+                        </div>
+
+                        <!-- Headline Besar dengan Gradasi -->
+                        <h1 class="text-4xl sm:text-5xl lg:text-[3.75rem] font-extrabold text-white tracking-tight leading-[1.08] mb-6">
+                            Solusi Towing 24 Jam &amp; 
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emergency-500 via-red-400 to-amberx-400">
+                                Rental Alat Berat
+                            </span> 
+                            Terpercaya
+                        </h1>
+
+                        <p class="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed mb-9 max-w-2xl">
+                            Layanan derek darurat 24 jam, sewa forklift industri, genset kapasitas besar, rental Hiace, hingga pengiriman logistik &amp; kargo dengan armada prima.
+                        </p>
+
+                        <!-- Dua Tombol CTA -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                            <a href="https://wa.me/62882000200812?text=Halo%20SPI%20Trans,%20saya%20butuh%20layanan%20derek%20darurat%20segera." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 bg-emergency-600 hover:bg-emergency-500 text-white font-extrabold px-8 py-4 rounded-xl glow-red transition-all duration-300 hover:-translate-y-0.5 text-center">
+                                <i data-lucide="alert-circle" class="w-5 h-5"></i>
+                                <span>Panggil Derek Darurat</span>
+                            </a>
+                            <a href="#estimasi" class="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white border border-white/25 font-bold px-8 py-4 rounded-xl backdrop-blur-sm transition-all duration-200 text-center">
+                                <i data-lucide="calculator" class="w-4 h-4"></i>
+                                <span>Form Estimasi Cepat</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Sisi Kanan: Kartu Visual / Bento Modern dengan Floating Badges -->
+                    <div class="lg:col-span-5 relative mt-6 lg:mt-0">
+                        <div class="relative rounded-3xl p-2 bg-gradient-to-br from-white/20 via-white/5 to-transparent border border-white/15 backdrop-blur-sm shadow-2xl">
+                            <div class="relative rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/4.2] bg-navy-900">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1684111319657-8b802dcec0f2?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" 
+                                    onerror="applySvgFallback(this, 'Truk Angkutan Berat & Towing 24/7', 'SIAGA 24 JAM')"
+                                    alt="Truk Towing dan Angkutan Berat SPI Trans di Jalan Raya" 
+                                    class="w-full h-full object-cover"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/20 to-transparent"></div>
+
+                                <!-- Info Bawah di Dalam Kartu -->
+                                <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-3">
+                                    <div>
+                                        <div class="text-xs font-bold uppercase tracking-wider text-amberx-400">Hotline Darurat</div>
+                                        <div class="text-lg sm:text-xl font-extrabold text-white">0882-0002-00812</div>
+                                    </div>
+                                    <a href="tel:0882000200812" class="w-11 h-11 rounded-xl bg-emergency-600 hover:bg-emergency-500 text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105" aria-label="Telepon Sekarang">
+                                        <i data-lucide="phone" class="w-5 h-5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge: Pojok Kanan Atas Kartu -->
+                        <div class="absolute -top-4 right-2 sm:-top-5 sm:-right-4 z-20 bg-white text-navy-950 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl shadow-2xl border border-slate-200 flex items-center gap-2.5 sm:gap-3">
+                            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-red-50 text-emergency-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="clock" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider leading-tight">Operasional</div>
+                                <div class="text-xs sm:text-sm font-extrabold text-navy-950 leading-tight whitespace-nowrap">Tersedia 24 Jam</div>
+                            </div>
+                        </div>
+                    </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. FLOATING TRUST BAR / QUICK STATS
+    =========================================== -->
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20">
+        <div class="bg-white rounded-3xl shadow-2xl shadow-navy-950/10 border border-slate-200/80 p-6 sm:p-8 lg:p-10 reveal">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
+                
+                <!-- Stat 1 -->
+                <div class="flex items-center gap-4 pt-2 lg:pt-0">
+                    <div class="w-12 h-12 rounded-2xl bg-red-50 text-emergency-600 flex items-center justify-center shrink-0 border border-red-100">
+                        <i data-lucide="clock" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight leading-none">24/7</div>
+                        <div class="text-xs sm:text-sm font-semibold text-slate-500 mt-1">Siaga Darurat</div>
+                    </div>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="flex items-center gap-4 pt-2 lg:pt-0 lg:pl-8">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amberx-600 flex items-center justify-center shrink-0 border border-amber-100">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight leading-none">2023</div>
+                        <div class="text-xs sm:text-sm font-semibold text-slate-500 mt-1">Beroperasi Sejak</div>
+                    </div>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="flex items-center gap-4 pt-6 lg:pt-0 lg:pl-8 border-t lg:border-t-0">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-100 text-navy-900 flex items-center justify-center shrink-0 border border-slate-200">
+                        <i data-lucide="package" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight leading-none">2–15 Ton</div>
+                        <div class="text-xs sm:text-sm font-semibold text-slate-500 mt-1">Kapasitas Forklift</div>
+                    </div>
+                </div>
+
+                <!-- Stat 4 -->
+                <div class="flex items-center gap-4 pt-6 lg:pt-0 lg:pl-8 border-t lg:border-t-0">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-100 text-navy-900 flex items-center justify-center shrink-0 border border-slate-200">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight leading-none">5–1000</div>
+                        <div class="text-xs sm:text-sm font-semibold text-slate-500 mt-1">kVA Pilihan Genset</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         4. SECTION LAYANAN (Bento / Interactive Card Grid)
+    =========================================== -->
+    <section id="layanan" class="py-20 lg:py-28 bg-[#F1F5F9]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Judul dengan Aksen Garis/Badge -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 mb-3">
+                        <span class="w-8 h-1 rounded-full bg-emergency-600"></span>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-emergency-600">Layanan Unggulan</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-950 tracking-tight mb-3">
+                        Armada Lengkap untuk Kebutuhan Bisnis &amp; Darurat
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg">
+                        Didukung unit terawat dan kru profesional yang siap bergerak cepat di seluruh area Gresik, Surabaya, dan Jawa Timur.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Grid 3 Kolom (5 Layanan + 1 CTA Bento) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                
+                <!-- Card 1: Jasa Towing / Derek 24 Jam -->
+                <article class="bg-white rounded-2xl border-2 border-transparent hover:border-emergency-500 overflow-hidden flex flex-col shadow-sm hover:shadow-2xl hover:shadow-emergency-600/10 hover:-translate-y-1.5 transition-all duration-300 group reveal">
+                    <div class="relative aspect-video overflow-hidden bg-navy-900">
+                        <img 
+                            src="https://images.unsplash.com/photo-1686966933735-305bd8fe0a77?q=80&w=1037&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" 
+                            onerror="applySvgFallback(this, 'Jasa Towing / Derek', 'EVAKUASI 24 JAM')"
+                            alt="Truk Derek Flatbed Towing Mengangkut Mobil" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent"></div>
+                        <span class="absolute top-3.5 left-3.5 bg-emergency-600 text-white text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-lg">
+                            Darurat 24 Jam
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-extrabold text-navy-950 mb-2">Jasa Towing / Derek 24 Jam</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Evakuasi kendaraan mogok, kecelakaan, serta pengiriman mobil &amp; motor antar kota dengan sistem hidrolik/gendong yang aman.
+                        </p>
+                        <ul class="space-y-2 mb-6 text-sm text-slate-700 font-medium">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emergency-600 shrink-0"></i><span>Respon cepat &amp; siaga 24/7</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emergency-600 shrink-0"></i><span>Jangkauan Tol, Gresik &amp; Surabaya</span></li>
+                        </ul>
+                        <div class="mt-auto pt-4 border-t border-slate-100">
+                            <a href="https://wa.me/62882000200812?text=Halo%20SPI%20Trans,%20saya%20ingin%20tanya%20harga%20Jasa%20Towing%20/%20Derek%2024%20Jam." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-extrabold text-emergency-600 hover:text-emergency-700 group/link">
+                                <span>Tanya Harga</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover/link:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: Rental Forklift -->
+                <article class="bg-white rounded-2xl border-2 border-transparent hover:border-emergency-500 overflow-hidden flex flex-col shadow-sm hover:shadow-2xl hover:shadow-emergency-600/10 hover:-translate-y-1.5 transition-all duration-300 group reveal">
+                    <div class="relative aspect-video overflow-hidden bg-navy-900">
+                        <img 
+                            src="https://images.unsplash.com/photo-1716635174849-ce8a2df809fe?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" 
+                            onerror="applySvgFallback(this, 'Rental Forklift (2–15 Ton)', 'ALAT BERAT')"
+                            alt="Forklift Industri di Area Gudang dan Proyek" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent"></div>
+                        <span class="absolute top-3.5 left-3.5 bg-amberx-500 text-navy-950 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-lg">
+                            2 – 15 Ton
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-extrabold text-navy-950 mb-2">Rental Forklift (2–15 Ton)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Solusi bongkar muat dan pemindahan beban berat yang efisien untuk gudang, pabrik, proyek konstruksi, maupun event.
+                        </p>
+                        <ul class="space-y-2 mb-6 text-sm text-slate-700 font-medium">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emergency-600 shrink-0"></i><span>Operator berpengalaman &amp; bersertifikat</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emergency-600 shrink-0"></i><span>Sewa harian, mingguan &amp; bulanan</span></li>
+                        </ul>
+                        <div class="mt-auto pt-4 border-t border-slate-100">
+                            <a href="https://wa.me/62882000200812?text=Halo%20SPI%20Trans,%20saya%20ingin%20tanya%20harga%20Rental%20Forklift%20(2-15%20Ton)." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-extrabold text-emergency-600 hover:text-emergency-700 group/link">
+                                <span>Tanya Harga</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover/link:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: Rental Genset Industri -->
+                <article class="bg-white rounded-2xl border-2 border-transparent hover:border-emergency-500 overflow-hidden flex flex-col shadow-sm hover:shadow-2xl hover:shadow-emergency-600/10 hover:-translate-y-1.5 transition-all duration-300 group reveal">
+                    <div class="relative aspect-video overflow-hidden bg-navy-900">
+                        <img 
+                            src="https://images.unsplash.com/photo-1759692071712-adc78a8516c8?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" 
+                            onerror="applySvgFallback(this, 'Rental Genset Industri', '5 – 1000 kVA')"
+                            alt="Generator Set Genset Industri Besar" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent"></div>
+                        <span class="absolute top-3.5 left-3.5 bg-amberx-500 text-navy-950 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-lg">
+                            5 – 1000 kVA
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-extrabold text-navy-950 mb-2">Rental Genset Industri</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Pasokan listrik cadangan andal tipe Silent &amp; Open untuk event, pabrik, rumah sakit, perkantoran, dan proyek konstruksi.
+                        </p>
+                        <ul class="space-y-2 mb-6 text-sm text-slate-700 font-medium">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emergency-600 shrink-0"></i><span>Kapasitas lengkap 5 kVA – 1000 kVA</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emergency-600 shrink-0"></i><span>Termasuk teknisi siaga di lokasi</span></li>
+                        </ul>
+                        <div class="mt-auto pt-4 border-t border-slate-100">
+                            <a href="https://wa.me/62882000200812?text=Halo%20SPI%20Trans,%20saya%20ingin%20tanya%20harga%20Rental%20Genset%20Industri%20(5-1000%20kVA)." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-extrabold text-emergency-600 hover:text-emergency-700 group/link">
+                                <span>Tanya Harga</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover/link:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4: Rental Hiace -->
+                <article class="bg-white rounded-2xl border-2 border-transparent hover:border-emergency-500 overflow-hidden flex flex-col shadow-sm hover:shadow-2xl hover:shadow-emergency-600/10 hover:-translate-y-1.5 transition-all duration-300 group reveal">
+                    <div class="relative aspect-video overflow-hidden bg-navy-900">
+                        <img 
+                            src="https://images.unsplash.com/photo-1650807486050-a142ea418b19?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" 
+                            onerror="applySvgFallback(this, 'Rental Hiace', 'SHUTTLE &amp; EKSEKUTIF')"
+                            alt="Minibus Toyota Hiace Shuttle Penumpang Modern" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent"></div>
+                        <span class="absolute top-3.5 left-3.5 bg-navy-950/90 text-white text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                            Transportasi
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-extrabold text-navy-950 mb-2">Rental Hiace</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Armada Toyota Hiace bersih, lega, dan terawat untuk perjalanan dinas, operasional perusahaan, maupun rombongan wisata.
+                        </p>
+                        <ul class="space-y-2 mb-6 text-sm text-slate-700 font-medium">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emergency-600 shrink-0"></i><span>Interior bersih, AC dingin &amp; nyaman</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emergency-600 shrink-0"></i><span>Driver ramah &amp; tepat waktu</span></li>
+                        </ul>
+                        <div class="mt-auto pt-4 border-t border-slate-100">
+                            <a href="https://wa.me/62882000200812?text=Halo%20SPI%20Trans,%20saya%20ingin%20tanya%20harga%20Rental%20Hiace." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-extrabold text-emergency-600 hover:text-emergency-700 group/link">
+                                <span>Tanya Harga</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover/link:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 5: Logistics & Cargo -->
+                <article class="bg-white rounded-2xl border-2 border-transparent hover:border-emergency-500 overflow-hidden flex flex-col shadow-sm hover:shadow-2xl hover:shadow-emergency-600/10 hover:-translate-y-1.5 transition-all duration-300 group reveal">
+                    <div class="relative aspect-video overflow-hidden bg-navy-900">
+                        <img 
+                            src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=900&q=80" 
+                            onerror="applySvgFallback(this, 'Logistics &amp; Cargo', 'DISTRIBUSI BARANG')"
+                            alt="Truk Kargo Kontainer Pengiriman Barang Logistik" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent"></div>
+                        <span class="absolute top-3.5 left-3.5 bg-navy-950/90 text-white text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                            Kargo &amp; Distribusi
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-extrabold text-navy-950 mb-2">Logistics &amp; Cargo</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Pengiriman kargo dan material proyek secara terpadu, aman, serta tepat waktu untuk kelancaran rantai pasok bisnis Anda.
+                        </p>
+                        <ul class="space-y-2 mb-6 text-sm text-slate-700 font-medium">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emergency-600 shrink-0"></i><span>Muatan skala kecil hingga besar</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emergency-600 shrink-0"></i><span>Distribusi lokal &amp; antar pulau</span></li>
+                        </ul>
+                        <div class="mt-auto pt-4 border-t border-slate-100">
+                            <a href="https://wa.me/62882000200812?text=Halo%20SPI%20Trans,%20saya%20ingin%20tanya%20harga%20Logistics%20%26%20Cargo." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-extrabold text-emergency-600 hover:text-emergency-700 group/link">
+                                <span>Tanya Harga</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover/link:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 6: Bento CTA Khusus -->
+                <article class="bg-navy-950 rounded-2xl p-8 flex flex-col justify-between text-white border border-white/10 shadow-xl relative overflow-hidden reveal">
+                    <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-emergency-600/25 blur-3xl pointer-events-none"></div>
+                    <div class="absolute -left-10 -bottom-10 w-40 h-40 rounded-full bg-amberx-500/15 blur-3xl pointer-events-none"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 rounded-xl bg-emergency-600/20 border border-emergency-500/30 flex items-center justify-center mb-6">
+                            <i data-lucide="headphones" class="w-6 h-6 text-emergency-500"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-amberx-400">Konsultasi Gratis</span>
+                        <h3 class="text-2xl font-extrabold mt-1 mb-3">Butuh Penawaran Khusus?</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Tim kami siap membantu menyesuaikan kebutuhan unit, durasi sewa, maupun mobilisasi proyek khusus Anda dengan harga kompetitif.
+                        </p>
+                    </div>
+
+                    <div class="relative z-10 mt-8">
+                        <a href="https://wa.me/62882000200812?text=Halo%20SPI%20Trans,%20saya%20ingin%20konsultasi%20dan%20minta%20penawaran%20khusus." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-emergency-600 hover:bg-emergency-500 text-white font-extrabold px-5 py-3.5 rounded-xl glow-red transition-all">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>Chat WhatsApp Sekarang</span>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. SECTION TENTANG KAMI (Asymmetric Modern)
+    =========================================== -->
+    <section id="tentang" class="py-20 lg:py-28 bg-white border-y border-slate-200/80 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Kiri: Foto Operasional dengan Frame Aksen Geometris -->
+                <div class="lg:col-span-5 relative reveal">
+                    <!-- Aksen Geometris Oranye/Merah di belakang foto -->
+                    <div class="absolute -top-4 -left-4 w-3/4 h-3/4 rounded-3xl bg-gradient-to-br from-emergency-600 to-amberx-500 opacity-90 -z-0"></div>
+                    <div class="absolute -bottom-4 -right-4 w-1/2 h-1/2 rounded-3xl bg-navy-950 -z-0"></div>
+
+                    <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl aspect-[4/4.3] bg-slate-200">
+                        <img 
+                            src="https://images.unsplash.com/photo-1677863362513-c36f1412cbdc?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" 
+                            onerror="applySvgFallback(this, 'Tim Operasional SPI Trans', 'TENTANG KAMI')"
+                            alt="Tim Teknis dan Operasional Industri SPI Trans di Area Proyek" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/50 via-transparent to-transparent"></div>
+                    </div>
+
+                    <!-- Floating Experience Card -->
+                    <div class="relative z-20 -mt-12 ml-4 sm:ml-6 inline-flex items-center gap-4 bg-white p-4 pr-6 rounded-2xl shadow-xl border border-slate-100">
+                        <div class="w-12 h-12 rounded-xl bg-navy-950 text-amberx-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Terpercaya Sejak</div>
+                            <div class="text-xl font-extrabold text-navy-950">2023</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kanan: Cerita Singkat & 3 Keunggulan -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="inline-flex items-center gap-2 mb-3">
+                        <span class="w-8 h-1 rounded-full bg-emergency-600"></span>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-emergency-600">Tentang Kami</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-950 tracking-tight mb-5">
+                        Membangun Kepercayaan Lewat Ketepatan &amp; Keamanan
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-4">
+                        <strong class="text-navy-950 font-bold">SPI Trans (Surya Power Trans)</strong> resmi berdiri pada tahun 2025 sebagai transformasi dan pengembangan dari <strong class="text-navy-950 font-bold">CV. Surya Power Indonesia</strong> yang telah beroperasi sejak tahun 2023.
+                    </p>
+                    <p class="text-slate-600 text-base leading-relaxed mb-8">
+                        Berbasis di kantor pusat <strong class="text-navy-950">Menganti, Gresik</strong> dan kantor cabang di <strong class="text-navy-950">Jl. Pucang Asri III No. 16, Surabaya</strong>, kami hadir dengan standar layanan profesional untuk mendukung kebutuhan individu maupun korporasi.
+                    </p>
+
+                    <!-- 3 Keunggulan Utama -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-9">
+                        <div class="p-5 rounded-2xl bg-[#F1F5F9] border border-slate-200/80 hover:border-emergency-500/50 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-emergency-600 text-white flex items-center justify-center mb-3 shadow-md shadow-emergency-600/20">
+                                <i data-lucide="gauge" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-extrabold text-navy-950 text-sm mb-1">Respon Cepat</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Armada siaga 24 jam siap meluncur ke lokasi darurat.</p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-[#F1F5F9] border border-slate-200/80 hover:border-emergency-500/50 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-navy-950 text-amberx-400 flex items-center justify-center mb-3 shadow-md">
+                                <i data-lucide="wrench" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-extrabold text-navy-950 text-sm mb-1">Armada Terawat</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Perawatan berkala demi keandalan penuh di lapangan.</p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-[#F1F5F9] border border-slate-200/80 hover:border-emergency-500/50 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center mb-3 shadow-md shadow-emerald-600/20">
+                                <i data-lucide="user-check" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-extrabold text-navy-950 text-sm mb-1">Kru Profesional</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Driver &amp; operator terlatih berorientasi keselamatan.</p>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/62882000200812?text=Halo%20SPI%20Trans,%20saya%20ingin%20berdiskusi%20tentang%20layanan%20Anda." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-navy-950 hover:bg-emergency-600 text-white font-bold px-7 py-3.5 rounded-xl transition-colors duration-300">
+                        <span>Hubungi Tim Kami</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6. SECTION PORTOFOLIO (Filter Interaktif)
+    =========================================== -->
+    <section id="portofolio" class="py-20 lg:py-28 bg-[#F1F5F9]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                <div class="inline-flex items-center gap-2 mb-3">
+                    <span class="w-6 h-1 rounded-full bg-emergency-600"></span>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-emergency-600">Portofolio Proyek</span>
+                    <span class="w-6 h-1 rounded-full bg-emergency-600"></span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-950 tracking-tight mb-3">
+                    Dokumentasi Operasional di Lapangan
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Berbagai proyek evakuasi, mobilisasi alat berat, dan transportasi yang telah kami selesaikan.
+                </p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12 reveal" id="portfolio-filters">
+                <button type="button" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-bold bg-navy-950 text-white shadow-md transition-all">
+                    Semua
+                </button>
+                <button type="button" data-filter="towing" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 hover:bg-slate-200 border border-slate-200 transition-all">
+                    Towing
+                </button>
+                <button type="button" data-filter="forklift" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 hover:bg-slate-200 border border-slate-200 transition-all">
+                    Forklift
+                </button>
+                <button type="button" data-filter="genset" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 hover:bg-slate-200 border border-slate-200 transition-all">
+                    Genset
+                </button>
+                <button type="button" data-filter="hiace-logistics" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 hover:bg-slate-200 border border-slate-200 transition-all">
+                    Hiace/Logistics
+                </button>
+            </div>
+
+            <!-- Grid Kartu Portofolio -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7" id="portfolio-grid">
+                
+                <!-- Item 1: Evakuasi Mobil Pribadi – Tol Surabaya (Towing) -->
+                <div class="portfolio-item cursor-pointer group relative rounded-2xl overflow-hidden shadow-md aspect-[4/3] bg-navy-950" data-category="towing" data-portfolio-id="evakuasi-tol">
+                    <img 
+                        src="https://images.unsplash.com/photo-1730514785075-b065c757b653?q=80&w=1996&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" 
+                        onerror="applySvgFallback(this, 'Evakuasi Mobil Pribadi – Tol Surabaya', 'TOWING')"
+                        alt="Evakuasi Towing Mobil Pribadi di Jalan Tol Surabaya" 
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent"></div>
+                    <span class="absolute top-4 left-4 bg-emergency-600 text-white text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                        Towing
+                    </span>
+                    <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+                        <div>
+                            <h3 class="text-xl font-extrabold text-white mb-1">Evakuasi Mobil Pribadi – Tol Surabaya</h3>
+                            <p class="text-xs font-medium text-amberx-400 flex items-center gap-1.5">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Ruas Tol Surabaya
+                            </p>
+                        </div>
+                        <span class="shrink-0 inline-flex items-center gap-1 text-xs font-bold text-white/90 bg-white/10 backdrop-blur-sm border border-white/20 px-3 py-1.5 rounded-lg group-hover:bg-emergency-600 group-hover:border-emergency-500 transition-colors">
+                            Lihat Detail <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Item 2: Mobilisasi Excavator Proyek – Gresik (Forklift / Alat Berat) -->
+                <div class="portfolio-item cursor-pointer group relative rounded-2xl overflow-hidden shadow-md aspect-[4/3] bg-navy-950" data-category="forklift" data-portfolio-id="excavator-gresik">
+                    <img 
+                        src="https://images.unsplash.com/photo-1700304759756-05c3ae7551bb?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" 
+                        onerror="applySvgFallback(this, 'Mobilisasi Excavator Proyek – Gresik', 'FORKLIFT / ALAT BERAT')"
+                        alt="Mobilisasi Alat Berat Excavator di Area Proyek Gresik" 
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent"></div>
+                    <span class="absolute top-4 left-4 bg-amberx-500 text-navy-950 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                        Forklift / Alat Berat
+                    </span>
+                    <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+                        <div>
+                            <h3 class="text-xl font-extrabold text-white mb-1">Mobilisasi Excavator Proyek – Gresik</h3>
+                            <p class="text-xs font-medium text-amberx-400 flex items-center gap-1.5">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Kawasan Industri Gresik
+                            </p>
+                        </div>
+                        <span class="shrink-0 inline-flex items-center gap-1 text-xs font-bold text-white/90 bg-white/10 backdrop-blur-sm border border-white/20 px-3 py-1.5 rounded-lg group-hover:bg-emergency-600 group-hover:border-emergency-500 transition-colors">
+                            Lihat Detail <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Item 3: Sewa Hiace Operasional – Event Surabaya (Hiace/Logistics) -->
+                <div class="portfolio-item cursor-pointer group relative rounded-2xl overflow-hidden shadow-md aspect-[4/3] bg-navy-950" data-category="hiace-logistics" data-portfolio-id="hiace-surabaya">
+                    <img 
+                        src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=900&q=80" 
+                        onerror="applySvgFallback(this, 'Sewa Hiace Operasional – Event Surabaya', 'HIACE / LOGISTICS')"
+                        alt="Sewa Minibus Hiace Eksekutif untuk Event Surabaya" 
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent"></div>
+                    <span class="absolute top-4 left-4 bg-white text-navy-950 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                        Hiace/Logistics
+                    </span>
+                    <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+                        <div>
+                            <h3 class="text-xl font-extrabold text-white mb-1">Sewa Hiace Operasional – Event Surabaya</h3>
+                            <p class="text-xs font-medium text-amberx-400 flex items-center gap-1.5">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Surabaya
+                            </p>
+                        </div>
+                        <span class="shrink-0 inline-flex items-center gap-1 text-xs font-bold text-white/90 bg-white/10 backdrop-blur-sm border border-white/20 px-3 py-1.5 rounded-lg group-hover:bg-emergency-600 group-hover:border-emergency-500 transition-colors">
+                            Lihat Detail <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Item 4: Back-up Daya Genset – Kawasan Industri (Genset) -->
+                <div class="portfolio-item cursor-pointer group relative rounded-2xl overflow-hidden shadow-md aspect-[4/3] bg-navy-950" data-category="genset" data-portfolio-id="genset-industri">
+                    <img 
+                        src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80" 
+                        onerror="applySvgFallback(this, 'Back-up Daya Genset – Kawasan Industri', 'GENSET')"
+                        alt="Instalasi Genset dan Panel Daya di Kawasan Industri" 
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent"></div>
+                    <span class="absolute top-4 left-4 bg-amberx-500 text-navy-950 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                        Genset
+                    </span>
+                    <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+                        <div>
+                            <h3 class="text-xl font-extrabold text-white mb-1">Back-up Daya Genset – Kawasan Industri</h3>
+                            <p class="text-xs font-medium text-amberx-400 flex items-center gap-1.5">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Gresik &amp; Surabaya
+                            </p>
+                        </div>
+                        <span class="shrink-0 inline-flex items-center gap-1 text-xs font-bold text-white/90 bg-white/10 backdrop-blur-sm border border-white/20 px-3 py-1.5 rounded-lg group-hover:bg-emergency-600 group-hover:border-emergency-500 transition-colors">
+                            Lihat Detail <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6.2 SECTION RIWAYAT PEKERJAAN (Track Record)
+    =========================================== -->
+    <section id="riwayat-pekerjaan" class="py-20 lg:py-24 bg-[#F8FAFC] border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header & Ringkasan Pencapaian -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 mb-3">
+                        <span class="w-8 h-1 rounded-full bg-emergency-600"></span>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-emergency-600">Rekam Jejak Terbukti</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-950 tracking-tight mb-3">
+                        Riwayat Pekerjaan Terbaru
+                    </h2>
+                    <p class="text-slate-600 text-base">
+                        Transparansi penugasan harian kami—mulai dari evakuasi darurat di jalan tol hingga proyek rental alat berat &amp; genset skala industri.
+                    </p>
+                </div>
+
+                <!-- Mini Metrics -->
+                <div class="flex items-center gap-4 sm:gap-6 bg-white border border-slate-200/80 rounded-2xl px-5 py-4 shadow-sm shrink-0">
+                    <div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-navy-950 leading-none">500+</div>
+                        <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mt-1">Pekerjaan Selesai</div>
+                    </div>
+                    <div class="w-px h-9 bg-slate-200"></div>
+                    <div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-emerald-600 leading-none">100%</div>
+                        <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mt-1">Komitmen Aman</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daftar Riwayat Pekerjaan (Responsive Grid / Timeline Cards) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 reveal">
+                
+                <!-- Riwayat 1 -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 hover:border-emergency-500/40 shadow-sm hover:shadow-lg transition-all duration-300 flex gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-red-50 text-emergency-600 flex items-center justify-center shrink-0 border border-red-100">
+                        <i data-lucide="truck" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">
+                                <i data-lucide="check-circle-2" class="w-3 h-3"></i> Selesai
+                            </span>
+                            <span class="text-xs font-semibold text-slate-400">Desember 2026</span>
+                        </div>
+                        <h3 class="font-extrabold text-navy-950 text-base mb-1">Evakuasi SUV Overheat – Tol Waru–Juanda</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                            Penjemputan darurat pukul 22.30 WIB menggunakan towing hidrolik flatbed menuju bengkel resmi di Surabaya Selatan.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-slate-500">
+                            <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-emergency-600"></i> Tol Surabaya</span>
+                            <span class="flex items-center gap-1"><i data-lucide="tag" class="w-3.5 h-3.5 text-amberx-500"></i> Towing 24 Jam</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Riwayat 2 -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 hover:border-emergency-500/40 shadow-sm hover:shadow-lg transition-all duration-300 flex gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-amber-50 text-amberx-600 flex items-center justify-center shrink-0 border border-amber-100">
+                        <i data-lucide="package" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">
+                                <i data-lucide="check-circle-2" class="w-3 h-3"></i> Selesai
+                            </span>
+                            <span class="text-xs font-semibold text-slate-400">November 2026</span>
+                        </div>
+                        <h3 class="font-extrabold text-navy-950 text-base mb-1">Bongkar Muat Mesin Pabrik – KIG Gresik</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                            Sewa unit Forklift kapasitas 10 Ton lengkap dengan operator bersertifikat untuk penempatan mesin produksi baru di area gudang.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-slate-500">
+                            <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-emergency-600"></i> Kawasan Industri Gresik</span>
+                            <span class="flex items-center gap-1"><i data-lucide="tag" class="w-3.5 h-3.5 text-amberx-500"></i> Rental Forklift</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Riwayat 3 -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 hover:border-emergency-500/40 shadow-sm hover:shadow-lg transition-all duration-300 flex gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-100">
+                        <i data-lucide="zap" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">
+                                <i data-lucide="check-circle-2" class="w-3 h-3"></i> Selesai
+                            </span>
+                            <span class="text-xs font-semibold text-slate-400">November 2026</span>
+                        </div>
+                        <h3 class="font-extrabold text-navy-950 text-base mb-1">Back-up Daya Genset Silent 250 kVA – Surabaya</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                            Penyediaan listrik cadangan 3 hari selama pemeliharaan panel utama gedung perkantoran, termasuk kabel power &amp; teknisi standby.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-slate-500">
+                            <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-emergency-600"></i> Surabaya Pusat</span>
+                            <span class="flex items-center gap-1"><i data-lucide="tag" class="w-3.5 h-3.5 text-amberx-500"></i> Rental Genset</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Riwayat 4 -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 hover:border-emergency-500/40 shadow-sm hover:shadow-lg transition-all duration-300 flex gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-slate-100 text-navy-900 flex items-center justify-center shrink-0 border border-slate-200">
+                        <i data-lucide="navigation" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">
+                                <i data-lucide="check-circle-2" class="w-3 h-3"></i> Selesai
+                            </span>
+                            <span class="text-xs font-semibold text-slate-400">Oktober 2026</span>
+                        </div>
+                        <h3 class="font-extrabold text-navy-950 text-base mb-1">Pengiriman 2 Unit Moge – Surabaya ke Malang</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                            Layanan towing motor door-to-door dengan pengikatan strap khusus agar bodi dan cat aman bebas lecet selama perjalanan antar kota.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-slate-500">
+                            <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-emergency-600"></i> Surabaya – Malang</span>
+                            <span class="flex items-center gap-1"><i data-lucide="tag" class="w-3.5 h-3.5 text-amberx-500"></i> Towing Motor</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6.5 SECTION GOOGLE ULASAN (Social Proof)
+    =========================================== -->
+    <section id="ulasan" class="py-20 lg:py-24 bg-white border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header Ulasan & Ringkasan Rating Google -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 reveal">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 mb-3">
+                        <span class="w-8 h-1 rounded-full bg-emergency-600"></span>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-emergency-600">Ulasan Pelanggan</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-950 tracking-tight mb-3">
+                        Apa Kata Pelanggan Kami di Google
+                    </h2>
+                    <p class="text-slate-600 text-base">
+                        Kepercayaan klien individu maupun korporasi di Gresik dan Surabaya menjadi bukti komitmen layanan terbaik kami.
+                    </p>
+                </div>
+
+                <!-- Badge Ringkasan Rating Google -->
+                <div class="inline-flex items-center gap-4 bg-[#F1F5F9] border border-slate-200/80 rounded-2xl p-4 sm:p-5 shrink-0 shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-white shadow-sm border border-slate-200/60 flex items-center justify-center shrink-0">
+                        <!-- Ikon Google "G" SVG -->
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl font-extrabold text-navy-950 leading-none">4.9</span>
+                            <div class="flex items-center gap-0.5 text-amberx-500">
+                                <i data-lucide="star" class="w-4 h-4 fill-amberx-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amberx-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amberx-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amberx-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amberx-500"></i>
+                            </div>
+                        </div>
+                        <div class="text-xs font-semibold text-slate-500 mt-1">Berdasarkan ulasan Google Maps</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Ulasan -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7 mb-10">
+                
+                <!-- Ulasan 1 -->
+                <article class="bg-[#F1F5F9] rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-0.5 text-amberx-500">
+                                <i data-lucide="star" class="w-4 h-4 fill-amberx-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amberx-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amberx-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amberx-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amberx-500"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-400">2 minggu lalu</span>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed mb-6">
+                            &ldquo;Mobil mogok di tol Surabaya jam 11 malam, alhamdulillah respon SPI Trans cepat banget. Driver ramah, proses naik ke towing flatbed sangat hati-hati. Sangat direkomendasikan!&rdquo;
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-200/80">
+                        <div class="w-10 h-10 rounded-full bg-navy-950 text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                            AR
+                        </div>
+                        <div>
+                            <div class="text-sm font-extrabold text-navy-950">Andi Rahmawan</div>
+                            <div class="text-xs text-slate-500 font-medium">Google Review • Towing 24 Jam</div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Ulasan 2 -->
+                <article class="bg-[#F1F5F9] rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-0.5 text-amberx-500">
+                                <i data-lucide="star" class="w-4 h-4 fill-amberx-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amberx-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amberx-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amberx-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amberx-500"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-400">1 bulan lalu</span>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed mb-6">
+                            &ldquo;Sudah beberapa kali sewa forklift dan genset untuk proyek pabrik di Gresik. Unit selalu dalam kondisi prima, tepat waktu, dan operatornya profesional serta paham K3.&rdquo;
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-200/80">
+                        <div class="w-10 h-10 rounded-full bg-emergency-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                            BS
+                        </div>
+                        <div>
+                            <div class="text-sm font-extrabold text-navy-950">Budi Santoso</div>
+                            <div class="text-xs text-slate-500 font-medium">Google Review • Rental Forklift &amp; Genset</div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Ulasan 3 -->
+                <article class="bg-[#F1F5F9] rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-0.5 text-amberx-500">
+                                <i data-lucide="star" class="w-4 h-4 fill-amberx-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amberx-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amberx-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amberx-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amberx-500"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-400">1 bulan lalu</span>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed mb-6">
+                            &ldquo;Harga transparan dari awal tanpa biaya tambahan aneh-aneh. Sewa Hiace buat acara kantor di Surabaya juga bersih banget dan AC dingin. Pasti langganan terus!&rdquo;
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-200/80">
+                        <div class="w-10 h-10 rounded-full bg-amberx-500 text-navy-950 font-extrabold text-sm flex items-center justify-center shrink-0">
+                            DP
+                        </div>
+                        <div>
+                            <div class="text-sm font-extrabold text-navy-950">Dina Pratiwi</div>
+                            <div class="text-xs text-slate-500 font-medium">Google Review • Rental Hiace</div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Tombol Lihat Semua & Tulis Ulasan -->
+            <div class="text-center reveal">
+                <a 
+                    href="https://www.google.com/maps/search/?api=1&query=Surya+Power+Trans+Menganti+Gresik" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2.5 bg-white hover:bg-navy-950 text-navy-950 hover:text-white border-2 border-navy-950 font-extrabold text-sm px-6 py-3.5 rounded-xl transition-all duration-300 shadow-sm"
+                >
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    <span>Lihat Semua &amp; Tulis Ulasan di Google</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         7. CTA BANNER DARURAT (Gradient + Stripes)
+    =========================================== -->
+    <section class="relative bg-gradient-to-r from-navy-950 via-[#2a0f18] to-[#5c1118] bg-diagonal-stripes py-16 lg:py-20 overflow-hidden">
+        <div class="absolute right-10 top-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-emergency-600/20 blur-[100px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left reveal">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 text-amberx-400 text-xs font-extrabold uppercase tracking-widest mb-3">
+                        <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                        <span>Layanan Siaga 24 Jam</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+                        Kendaraan Mogok atau Butuh Alat Berat Segera?
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg">
+                        Jangan panik. Tim towing dan operator berpengalaman kami siap meluncur cepat kapan pun Anda membutuhkan.
+                    </p>
+                </div>
+                <div class="shrink-0">
+                    <a href="tel:0882000200812" class="inline-flex items-center gap-3 bg-emergency-600 hover:bg-emergency-500 text-white text-lg font-extrabold px-8 py-4 rounded-xl glow-red transition-all duration-300 hover:-translate-y-0.5">
+                        <i data-lucide="phone-call" class="w-5 h-5"></i>
+                        <span>Hubungi 0882-0002-00812</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         8. SECTION BLOG / ARTIKEL TERBARU
+    =========================================== -->
+    <section id="blog" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <div class="inline-flex items-center gap-2 mb-3">
+                    <span class="w-6 h-1 rounded-full bg-emergency-600"></span>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-emergency-600">Blog &amp; Edukasi</span>
+                    <span class="w-6 h-1 rounded-full bg-emergency-600"></span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-950 tracking-tight mb-3">
+                    Artikel Terbaru Surya Power Trans
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Informasi layanan pengiriman, tips keselamatan di jalan, dan panduan sewa alat berat.
+                </p>
+            </div>
+
+            <!-- Grid 3 Kolom Seragam -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                
+                <!-- Artikel 1 -->
+                <article class="bg-[#F1F5F9] rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group reveal">
+                    <div class="aspect-video overflow-hidden bg-navy-900">
+                        <img 
+                            src="https://images.unsplash.com/photo-1699614710603-17de9849be1d?q=80&w=1172&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" 
+                            onerror="applySvgFallback(this, 'Jasa Pengiriman Motor Surabaya', 'PENGIRIMAN')"
+                            alt="Jasa Pengiriman Sepeda Motor Surabaya" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center justify-between text-xs mb-3">
+                            <span class="font-extrabold text-emergency-600 uppercase tracking-wider">Pengiriman</span>
+                            <span class="text-slate-500 font-medium">14 Agu</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-navy-950 mb-2.5 group-hover:text-emergency-600 transition-colors">
+                            Jasa Pengiriman Motor Surabaya
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+                            Ingin perjalanan jauh lebih tenang dengan layanan towing motor? Cocok untuk event, pindah kota, service jauh, maupun komunitas motor kesayangan Anda.
+                        </p>
+                        <div class="pt-4 border-t border-slate-200/80">
+                            <button type="button" data-blog-id="kirim-motor" class="blog-read-btn inline-flex items-center gap-1.5 text-sm font-extrabold text-navy-950 hover:text-emergency-600 transition-colors">
+                                <span>Baca Selengkapnya</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Artikel 2 -->
+                <article class="bg-[#F1F5F9] rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group reveal">
+                    <div class="aspect-video overflow-hidden bg-navy-900">
+                        <img 
+                            src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80" 
+                            onerror="applySvgFallback(this, 'Emergency Roadside Assistance Gresik', 'DARURAT 24 JAM')"
+                            alt="Bantuan Darurat Mobil Mogok di Pinggir Jalan Gresik" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center justify-between text-xs mb-3">
+                            <span class="font-extrabold text-emergency-600 uppercase tracking-wider">Darurat 24 Jam</span>
+                            <span class="text-slate-500 font-medium">12 Agu</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-navy-950 mb-2.5 group-hover:text-emergency-600 transition-colors">
+                            Emergency Roadside Assistance Gresik
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+                            Kendaraan bermasalah di tengah perjalanan? Layanan darurat 24 jam kami siap membantu pengendara di wilayah Gresik dengan respon cepat.
+                        </p>
+                        <div class="pt-4 border-t border-slate-200/80">
+                            <button type="button" data-blog-id="roadside-gresik" class="blog-read-btn inline-flex items-center gap-1.5 text-sm font-extrabold text-navy-950 hover:text-emergency-600 transition-colors">
+                                <span>Baca Selengkapnya</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Artikel 3 -->
+                <article class="bg-[#F1F5F9] rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group reveal">
+                    <div class="aspect-video overflow-hidden bg-navy-900">
+                        <img 
+                            src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" 
+                            onerror="applySvgFallback(this, 'Emergency Roadside Assistance Surabaya', 'BANTUAN MALAM')"
+                            alt="Kendaraan Derek dan Bantuan Darurat Malam Hari di Surabaya" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center justify-between text-xs mb-3">
+                            <span class="font-extrabold text-emergency-600 uppercase tracking-wider">Darurat 24 Jam</span>
+                            <span class="text-slate-500 font-medium">12 Agu</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-navy-950 mb-2.5 group-hover:text-emergency-600 transition-colors">
+                            Emergency Roadside Assistance Surabaya
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+                            Mogok tengah malam, mesin overheat, atau mengalami insiden di jalan tol Surabaya? Percayakan evakuasi aman kepada tim SPI Trans.
+                        </p>
+                        <div class="pt-4 border-t border-slate-200/80">
+                            <button type="button" data-blog-id="roadside-surabaya" class="blog-read-btn inline-flex items-center gap-1.5 text-sm font-extrabold text-navy-950 hover:text-emergency-600 transition-colors">
+                                <span>Baca Selengkapnya</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         8.5 FORM PEMESANAN CEPAT / ESTIMASI HARGA
+    =========================================== -->
+    <section id="estimasi" class="py-20 lg:py-28 bg-[#F1F5F9] border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Kiri: Info & Jaminan Respon -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="inline-flex items-center gap-2 mb-3">
+                        <span class="w-8 h-1 rounded-full bg-emergency-600"></span>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-emergency-600">Estimasi Cepat</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-950 tracking-tight mb-4">
+                        Pesan Armada atau Cek Estimasi Harga Sekarang
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed mb-8">
+                        Isi formulir singkat di samping. Data kebutuhan Anda akan otomatis tersusun rapi dan langsung terhubung ke tim WhatsApp kami yang siaga 24/7.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-red-50 text-emergency-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="zap" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-navy-950 text-sm">Respon Cepat 24 Jam</h3>
+                                <p class="text-xs text-slate-600 mt-0.5">Tim dispatcher kami siap membalas pesan &amp; mengatur armada kapan saja.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amberx-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-navy-950 text-sm">Harga Transparan &amp; Kompetitif</h3>
+                                <p class="text-xs text-slate-600 mt-0.5">Estimasi biaya jelas sejak awal tanpa biaya tersembunyi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kanan: Form Kartu Elegan -->
+                <div class="lg:col-span-7 reveal">
+                    <form id="quick-estimate-form" class="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl shadow-navy-950/5 border border-slate-200/80 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="est-name" class="block text-xs font-extrabold uppercase tracking-wider text-navy-950 mb-2">Nama Lengkap <span class="text-emergency-600">*</span></label>
+                                <input type="text" id="est-name" name="name" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-navy-950 text-sm focus:outline-none focus:ring-2 focus:ring-emergency-500 focus:border-emergency-500 transition-all">
+                            </div>
+                            <div>
+                                <label for="est-phone" class="block text-xs font-extrabold uppercase tracking-wider text-navy-950 mb-2">Nomor Telepon / WA <span class="text-slate-400 font-semibold">(Opsional)</span></label>
+                                <input type="tel" id="est-phone" name="phone" placeholder="Contoh: 0812-3456-7890" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-navy-950 text-sm focus:outline-none focus:ring-2 focus:ring-emergency-500 focus:border-emergency-500 transition-all">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="est-service" class="block text-xs font-extrabold uppercase tracking-wider text-navy-950 mb-2">Pilih Layanan <span class="text-emergency-600">*</span></label>
+                                <select id="est-service" name="service" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-navy-950 text-sm focus:outline-none focus:ring-2 focus:ring-emergency-500 focus:border-emergency-500 transition-all">
+                                    <option value="Jasa Towing / Derek">Jasa Towing / Derek 24 Jam</option>
+                                    <option value="Rental Forklift">Rental Forklift (2–15 Ton)</option>
+                                    <option value="Rental Genset">Rental Genset Industri (5–1000 kVA)</option>
+                                    <option value="Rental Hiace">Rental Hiace</option>
+                                    <option value="Logistics & Cargo">Logistics &amp; Cargo</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="est-location" class="block text-xs font-extrabold uppercase tracking-wider text-navy-950 mb-2">Lokasi Jemput / Proyek <span class="text-emergency-600">*</span></label>
+                                <input type="text" id="est-location" name="location" required placeholder="Contoh: Menganti, Gresik / Tol Surabaya" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-navy-950 text-sm focus:outline-none focus:ring-2 focus:ring-emergency-500 focus:border-emergency-500 transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="est-notes" class="block text-xs font-extrabold uppercase tracking-wider text-navy-950 mb-2">Detail Kebutuhan / Durasi Sewa <span class="text-emergency-600">*</span></label>
+                            <textarea id="est-notes" name="notes" rows="3" required placeholder="Tuliskan jenis kendaraan, kapasitas yang dibutuhkan, tujuan pengiriman, atau durasi sewa..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-navy-950 text-sm focus:outline-none focus:ring-2 focus:ring-emergency-500 focus:border-emergency-500 transition-all resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full inline-flex items-center justify-center gap-2.5 bg-emergency-600 hover:bg-emergency-500 text-white font-extrabold px-6 py-4 rounded-xl glow-red transition-all duration-300 hover:-translate-y-0.5">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                            <span>Kirim Estimasi ke WhatsApp</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         8.6 SECTION FAQ (Accordion Interaktif)
+    =========================================== -->
+    <section id="faq" class="py-20 lg:py-28 bg-white border-t border-slate-200/80">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <div class="inline-flex items-center gap-2 mb-3">
+                    <span class="w-6 h-1 rounded-full bg-emergency-600"></span>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-emergency-600">Tanya Jawab</span>
+                    <span class="w-6 h-1 rounded-full bg-emergency-600"></span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-950 tracking-tight mb-3">
+                    Pertanyaan yang Sering Diajukan
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Informasi ringkas seputar layanan towing darurat, sewa alat berat, dan sistem pemesanan di SPI Trans.
+                </p>
+            </div>
+
+            <div class="space-y-4 reveal" id="faq-accordion">
+                <!-- FAQ 1 -->
+                <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/70 transition-colors">
+                    <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-extrabold text-navy-950 hover:text-emergency-600 transition-colors" aria-expanded="false">
+                        <span>Berapa lama estimasi kedatangan armada derek di area Gresik &amp; Surabaya?</span>
+                        <i data-lucide="plus" class="faq-icon w-5 h-5 shrink-0 text-emergency-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                        <div class="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-4">
+                            Armada towing kami disiagakan 24/7 di titik strategis Menganti (Gresik) dan Surabaya. Estimasi kedatangan menyesuaikan jarak dan kondisi lalu lintas saat kejadian, dan tim dispatcher kami akan langsung menginformasikan lokasi serta estimasi waktu tiba secara real-time melalui WhatsApp.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/70 transition-colors">
+                    <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-extrabold text-navy-950 hover:text-emergency-600 transition-colors" aria-expanded="false">
+                        <span>Apakah melayani pengiriman towing atau logistik luar kota &amp; antar provinsi?</span>
+                        <i data-lucide="plus" class="faq-icon w-5 h-5 shrink-0 text-emergency-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                        <div class="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-4">
+                            Ya, kami melayani pengiriman kendaraan (mobil/motor), alat berat, maupun kargo logistik tidak hanya di Gresik dan Surabaya, tetapi juga ke seluruh kota di Jawa Timur, antar provinsi di Pulau Jawa, hingga distribusi antar pulau.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/70 transition-colors">
+                    <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-extrabold text-navy-950 hover:text-emergency-600 transition-colors" aria-expanded="false">
+                        <span>Pilihan kapasitas forklift dan genset apa saja yang tersedia untuk disewa?</span>
+                        <i data-lucide="plus" class="faq-icon w-5 h-5 shrink-0 text-emergency-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                        <div class="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-4">
+                            Untuk <strong>Forklift</strong>, tersedia kapasitas mulai dari <strong>2 ton hingga 15 ton</strong>. Untuk <strong>Genset</strong> (tipe Silent &amp; Open), tersedia kapasitas lengkap mulai dari <strong>5 kVA hingga 1000 kVA</strong> dengan pilihan sewa harian, mingguan, maupun bulanan.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/70 transition-colors">
+                    <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-extrabold text-navy-950 hover:text-emergency-600 transition-colors" aria-expanded="false">
+                        <span>Apakah harga sewa forklift, genset, dan Hiace sudah termasuk operator &amp; BBM?</span>
+                        <i data-lucide="plus" class="faq-icon w-5 h-5 shrink-0 text-emergency-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                        <div class="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-4">
+                            Kami menyediakan opsi fleksibel sesuai kebutuhan proyek Anda—baik paket <em>all-in</em> (unit + operator/teknisi/driver + BBM) maupun paket sewa unit lepas BBM. Silakan sampaikan kebutuhan Anda pada form estimasi untuk mendapatkan rincian terbaik.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/70 transition-colors">
+                    <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-extrabold text-navy-950 hover:text-emergency-600 transition-colors" aria-expanded="false">
+                        <span>Bagaimana sistem pembayaran dan apakah tersedia invoice resmi perusahaan?</span>
+                        <i data-lucide="plus" class="faq-icon w-5 h-5 shrink-0 text-emergency-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                        <div class="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-4">
+                            Pembayaran dapat dilakukan melalui transfer bank resmi perusahaan atau tunai di lokasi untuk layanan darurat. Bagi klien korporasi, pabrik, dan kontraktor, kami menyediakan <strong>invoice resmi dan dokumentasi administrasi lengkap</strong> sesuai kesepakatan kerja sama.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         9. FOOTER MODERN DEEP NAVY (4 Kolom)
+    =========================================== -->
+    <footer class="bg-navy-950 text-slate-300 pt-16 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Kolom 1: Logo + Deskripsi + Sosmed -->
+                <div>
+                    <a href="#" class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-emergency-600 text-white flex items-center justify-center shadow-lg">
+                            <i data-lucide="truck" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <div class="flex items-center gap-1.5 leading-none">
+                                <span class="text-lg font-extrabold tracking-tight text-white">SPI</span>
+                                <span class="text-[11px] font-extrabold tracking-wider bg-white text-navy-950 px-1.5 py-0.5 rounded uppercase">TRANS</span>
+                            </div>
+                            <span class="text-[10px] font-semibold tracking-widest text-slate-400 uppercase mt-1">
+                                Surya Power Trans
+                            </span>
+                        </div>
+                    </a>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                        Mitra profesional jasa towing 24 jam, rental forklift, genset industri, Hiace, dan logistik terpercaya di Gresik, Surabaya, dan Jawa Timur.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-emergency-600 text-slate-300 hover:text-white flex items-center justify-center border border-white/10 transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-emergency-600 text-slate-300 hover:text-white flex items-center justify-center border border-white/10 transition-colors">
+                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                        </a>
+                        <a href="mailto:info@suryapowertrans.com" aria-label="Email" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-emergency-600 text-slate-300 hover:text-white flex items-center justify-center border border-white/10 transition-colors">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom 2: Layanan & Tautan -->
+                <div>
+                    <h4 class="text-white font-extrabold text-sm uppercase tracking-wider mb-5">Layanan &amp; Tautan</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#tentang" class="hover:text-amberx-400 transition-colors">Tentang Kami</a></li>
+                        <li><a href="#layanan" class="hover:text-amberx-400 transition-colors">Jasa Towing / Derek 24 Jam</a></li>
+                        <li><a href="#layanan" class="hover:text-amberx-400 transition-colors">Rental Forklift (2–15 Ton)</a></li>
+                        <li><a href="#layanan" class="hover:text-amberx-400 transition-colors">Rental Genset (5–1000 kVA)</a></li>
+                        <li><a href="#layanan" class="hover:text-amberx-400 transition-colors">Rental Hiace &amp; Logistics</a></li>
+                        <li><a href="#portofolio" class="hover:text-amberx-400 transition-colors">Portofolio Proyek</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Alamat Kantor -->
+                <div>
+                    <h4 class="text-white font-extrabold text-sm uppercase tracking-wider mb-5">Alamat Kantor</h4>
+                    <div class="space-y-4 text-sm">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-emergency-500 shrink-0 mt-1"></i>
+                            <div>
+                                <div class="text-white font-bold mb-0.5">Kantor Pusat</div>
+                                <p class="text-slate-400 leading-relaxed">
+                                    Jl. Pratama Indah, Watu Wetan, Gempolkurung, Menganti, Gresik
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="building-2" class="w-4 h-4 text-amberx-400 shrink-0 mt-1"></i>
+                            <div>
+                                <div class="text-white font-bold mb-0.5">Kantor Cabang</div>
+                                <p class="text-slate-400 leading-relaxed">
+                                    Jl. Pucang Asri III No. 16, Surabaya
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom 4: Nomor Darurat 24 Jam -->
+                <div>
+                    <h4 class="text-white font-extrabold text-sm uppercase tracking-wider mb-5">Nomor Darurat 24 Jam</h4>
+                    <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+                        <div class="text-xs font-semibold text-amberx-400 uppercase tracking-wider mb-1">Hotline &amp; WhatsApp</div>
+                        <a href="tel:0882000200812" class="text-xl font-extrabold text-white hover:text-emergency-500 transition-colors block mb-3">
+                            0882-0002-00812
+                        </a>
+                        <div class="flex items-center gap-2 text-xs text-emerald-400 font-semibold">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                            </span>
+                            <span>Siaga 24 Jam / 7 Hari</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 SPI Trans (Surya Power Trans). All rights reserved.</p>
+                <p>Professional Towing, Heavy Equipment Rental &amp; Logistics</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         MODAL DETAIL PORTOFOLIO
+    =========================================== -->
+    <div id="portfolio-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 sm:p-6 bg-navy-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+        <div class="modal-panel relative w-full max-w-2xl bg-white rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+            <button type="button" class="modal-close absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-navy-950/70 hover:bg-emergency-600 text-white flex items-center justify-center backdrop-blur-sm transition-colors" aria-label="Tutup Modal">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="aspect-video w-full bg-navy-900 shrink-0 overflow-hidden">
+                <img id="pm-image" src="" alt="" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 sm:p-8 overflow-y-auto">
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span id="pm-category" class="bg-emergency-600 text-white text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full"></span>
+                    <span id="pm-location" class="text-xs font-semibold text-slate-500 flex items-center gap-1"></span>
+                </div>
+                <h3 id="pm-title" class="text-2xl font-extrabold text-navy-950 mb-4"></h3>
+                <div class="grid grid-cols-2 gap-3 mb-5">
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Tahun / Durasi</div>
+                        <div id="pm-duration" class="text-sm font-extrabold text-navy-950 mt-0.5"></div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Jenis Armada</div>
+                        <div id="pm-fleet" class="text-sm font-extrabold text-navy-950 mt-0.5"></div>
+                    </div>
+                </div>
+                <p id="pm-desc" class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6"></p>
+                <a id="pm-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-emergency-600 hover:bg-emergency-500 text-white font-extrabold px-6 py-3.5 rounded-xl glow-red transition-all">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Pesan Layanan Serupa via WA</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL BACAAN ARTIKEL BLOG
+    =========================================== -->
+    <div id="blog-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 sm:p-6 bg-navy-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="bm-title">
+        <div class="modal-panel relative w-full max-w-2xl bg-white rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+            <button type="button" class="modal-close absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-navy-950/70 hover:bg-emergency-600 text-white flex items-center justify-center backdrop-blur-sm transition-colors" aria-label="Tutup Modal">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="aspect-video w-full bg-navy-900 shrink-0 overflow-hidden">
+                <img id="bm-image" src="" alt="" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 sm:p-8 overflow-y-auto">
+                <div class="flex items-center justify-between text-xs mb-3">
+                    <span id="bm-category" class="font-extrabold text-emergency-600 uppercase tracking-wider"></span>
+                    <span id="bm-date" class="text-slate-500 font-semibold"></span>
+                </div>
+                <h3 id="bm-title" class="text-2xl font-extrabold text-navy-950 mb-4"></h3>
+                <div id="bm-content" class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed mb-6"></div>
+                <a id="bm-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-navy-950 hover:bg-emergency-600 text-white font-extrabold px-6 py-3.5 rounded-xl transition-colors">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Konsultasi via WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TOAST NOTIFICATION
+    =========================================== -->
+    <div id="toast-notification" class="fixed top-24 right-4 sm:right-6 z-[80] hidden items-center gap-3 bg-navy-950 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-white/15">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+        </div>
+        <div class="text-sm font-semibold" id="toast-message">Mengarahkan ke WhatsApp...</div>
+    </div>
+
+    <!-- ==========================================
+         10. FLOATING WHATSAPP BUTTON (dengan Ping)
+    =========================================== -->
+    <a 
+        href="https://wa.me/62882000200812?text=Halo%20SPI%20Trans,%20saya%20butuh%20bantuan%20layanan%20Anda." 
+        target="_blank" 
+        rel="noopener noreferrer"
+        aria-label="Chat via WhatsApp"
+        class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-3.5 rounded-full shadow-2xl shadow-emerald-600/40 transition-all duration-300 hover:scale-105"
+    >
+        <span class="absolute -inset-1 rounded-full bg-emerald-500/40 animate-ping pointer-events-none"></span>
+        <i data-lucide="message-circle" class="w-6 h-6 relative z-10"></i>
+        <span class="text-sm font-extrabold pr-1 hidden sm:inline relative z-10">Chat WhatsApp</span>
+    </a>
+
+    <!-- ==========================================
+         JAVASCRIPT INTERAKTIVITAS
+    =========================================== -->
+    <script>
+        // Helper Fallback SVG Gradient (Anti-Broken Link)
+        function applySvgFallback(img, title, badge) {
+            img.onerror = null;
+            const safeTitle = String(title).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const safeBadge = String(badge || 'SPI TRANS').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+                    <defs>
+                        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#0B1120"/>
+                            <stop offset="60%" stop-color="#172033"/>
+                            <stop offset="100%" stop-color="#7F1D1D"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="800" height="500" fill="url(#bg)"/>
+                    <rect x="40" y="40" width="720" height="420" rx="24" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+                    <rect x="290" y="180" width="220" height="36" rx="18" fill="#DC2626"/>
+                    <text x="400" y="203" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">${safeBadge}</text>
+                    <text x="400" y="275" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">${safeTitle}</text>
+                    <text x="400" y="315" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" font-weight="600" fill="#94A3B8" text-anchor="middle">SPI Trans (Surya Power Trans)</text>
+                </svg>
+            `;
+            img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+        }
+
+        // Inisialisasi Lucide Icons dengan pengaman
+        function initLucideIcons() {
+            if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+                lucide.createIcons();
+            }
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initLucideIcons);
+        } else {
+            initLucideIcons();
+        }
+        window.addEventListener('load', initLucideIcons);
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !isHidden);
+            menuIcon.classList.toggle('hidden', isHidden);
+            closeIcon.classList.toggle('hidden', !isHidden);
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            });
+        });
+
+        // Filter Interaktif Portofolio
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update style tombol aktif
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-navy-950', 'text-white', 'shadow-md');
+                    b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                });
+                btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                btn.classList.add('bg-navy-950', 'text-white', 'shadow-md');
+
+                const filter = btn.getAttribute('data-filter');
+
+                portfolioItems.forEach(item => {
+                    const category = item.getAttribute('data-category');
+                    if (filter === 'all' || category === filter) {
+                        item.classList.remove('hidden-item');
+                        requestAnimationFrame(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        });
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.95)';
+                        item.classList.add('hidden-item');
+                    }
+                });
+            });
+        });
+
+        // Scroll Reveal Animation (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ==========================================
+        // DATA & MODAL DETAIL PORTOFOLIO
+        // ==========================================
+        const portfolioData = {
+            'evakuasi-tol': {
+                title: 'Evakuasi Mobil Pribadi – Tol Surabaya',
+                category: 'Towing',
+                location: 'Ruas Tol Surabaya',
+                duration: '2026 • Siaga Malam (2 Jam)',
+                fleet: 'Towing Hidrolik Flatbed',
+                image: 'https://images.unsplash.com/photo-1730514785075-b065c757b653?q=80&w=1996&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+                desc: 'Evakuasi darurat kendaraan pribadi yang mengalami kendala mesin overheat di bahu jalan ruas tol Surabaya. Tim kami melakukan pengamanan area, loading halus menggunakan sistem flatbed hidrolik agar bodi dan kaki-kaki kendaraan tetap aman, lalu mengantarkan unit langsung ke bengkel resmi pilihan pemilik.'
+            },
+            'excavator-gresik': {
+                title: 'Mobilisasi Excavator Proyek – Gresik',
+                category: 'Forklift / Alat Berat',
+                location: 'Kawasan Industri Gresik',
+                duration: '2025 • Kontrak Proyek (1 Minggu)',
+                fleet: 'Trailer Lowbed & Forklift 10 Ton',
+                image: 'https://images.unsplash.com/photo-1700304759756-05c3ae7551bb?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+                desc: 'Mobilisasi unit alat berat excavator beserta pendukung material konstruksi ke kawasan industri di Gresik. Seluruh proses bongkar muat dan pengikatan (lashing) dilakukan oleh operator berpengalaman sesuai standar keselamatan kerja (K3).'
+            },
+            'hiace-surabaya': {
+                title: 'Sewa Hiace Operasional – Event Surabaya',
+                category: 'Hiace/Logistics',
+                location: 'Surabaya',
+                duration: '2026 • Event Korporasi (3 Hari)',
+                fleet: 'Toyota Hiace Commuter & Premio',
+                image: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1000&q=85',
+                desc: 'Penyediaan armada shuttle Toyota Hiace yang bersih, lega, dan terawat untuk mobilitas panitia serta tamu VIP selama rangkaian acara korporasi di Surabaya. Didukung driver ramah yang menguasai rute dalam kota.'
+            },
+            'genset-industri': {
+                title: 'Back-up Daya Genset – Kawasan Industri',
+                category: 'Genset',
+                location: 'Gresik & Surabaya',
+                duration: '2025 • Back-up Pemeliharaan (4 Hari)',
+                fleet: 'Genset Silent 250 kVA',
+                image: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1000&q=85',
+                desc: 'Pemasangan dan pengoperasian genset silent 250 kVA sebagai sumber listrik cadangan selama jadwal pemeliharaan panel utama di pabrik. Termasuk kabel power lengkap dan teknisi siaga 24 jam di lokasi.'
+            }
+        };
+
+        const portfolioModal = document.getElementById('portfolio-modal');
+        const openPortfolioModal = (id) => {
+            const data = portfolioData[id];
+            if (!data) return;
+            const imgEl = document.getElementById('pm-image');
+            imgEl.onerror = () => applySvgFallback(imgEl, data.title, data.category);
+            imgEl.src = data.image;
+            imgEl.alt = data.title;
+            document.getElementById('pm-category').textContent = data.category;
+            document.getElementById('pm-location').innerHTML = `<i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${data.location}`;
+            document.getElementById('pm-title').textContent = data.title;
+            document.getElementById('pm-duration').textContent = data.duration;
+            document.getElementById('pm-fleet').textContent = data.fleet;
+            document.getElementById('pm-desc').textContent = data.desc;
+            const waText = encodeURIComponent(`Halo SPI Trans, saya melihat portofolio "${data.title}" dan ingin memesan layanan serupa (${data.category}).`);
+            document.getElementById('pm-wa-link').href = `https://wa.me/62882000200812?text=${waText}`;
+            portfolioModal.classList.remove('hidden');
+            portfolioModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            initLucideIcons();
+        };
+
+        document.querySelectorAll('.portfolio-item').forEach(card => {
+            card.addEventListener('click', () => {
+                openPortfolioModal(card.getAttribute('data-portfolio-id'));
+            });
+        });
+
+        // ==========================================
+        // DATA & MODAL ARTIKEL BLOG
+        // ==========================================
+        const blogData = {
+            'kirim-motor': {
+                title: 'Jasa Pengiriman Motor Surabaya',
+                category: 'Pengiriman',
+                date: '14 Agu',
+                image: 'https://images.unsplash.com/photo-1699614710603-17de9849be1d?q=80&w=1172&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+                paragraphs: [
+                    'Ingin perjalanan jauh lebih tenang tanpa harus mengendarai motor sendiri? Layanan towing motor dari SPI Trans hadir sebagai solusi praktis dan aman untuk kebutuhan pindah kota, pengiriman motor gede (moge), keikutsertaan event touring, maupun pengiriman ke bengkel spesialis.',
+                    'Setiap unit motor yang diangkut akan melalui proses pengikatan (lashing) profesional menggunakan strap lembut agar bodi dan cat tetap bebas lecet selama perjalanan.',
+                    'Kami melayani penjemputan pintu ke pintu (door-to-door) untuk area Surabaya, Gresik, serta pengiriman antar kota di seluruh Jawa Timur.'
+                ]
+            },
+            'roadside-gresik': {
+                title: 'Emergency Roadside Assistance Gresik',
+                category: 'Darurat 24 Jam',
+                date: '12 Agu',
+                image: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1000&q=85',
+                paragraphs: [
+                    'Kendaraan mogok mendadak di jalan wilayah Gresik tentu mengganggu aktivitas dan bisa membahayakan keselamatan Anda, terutama di jalur industri padat kendaraan besar.',
+                    'Tim Emergency Roadside Assistance SPI Trans siaga 24 jam penuh di Menganti, Gresik dan sekitarnya. Kami membantu evakuasi kendaraan mogok, aki soak, mesin overheat, hingga insiden lalu lintas dengan armada towing terawat.',
+                    'Cukup bagikan lokasi Anda melalui WhatsApp 0882-0002-00812, dan dispatcher kami akan segera mengerahkan unit terdekat menuju titik Anda.'
+                ]
+            },
+            'roadside-surabaya': {
+                title: 'Emergency Roadside Assistance Surabaya',
+                category: 'Darurat 24 Jam',
+                date: '12 Agu',
+                image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85',
+                paragraphs: [
+                    'Mengalami kendala kendaraan di tengah malam atau di dalam ruas jalan tol Surabaya membutuhkan penanganan cepat dan aman.',
+                    'SPI Trans menyediakan layanan derek dan towing 24/7 untuk area Surabaya pusat, barat, timur, selatan, hingga jalur tol. Crew kami berpengalaman menangani berbagai jenis kendaraan mulai dari city car, SUV, hingga mobil mewah dengan sistem flatbed.',
+                    'Simpan nomor darurat 0882-0002-00812 di ponsel Anda agar selalu siap menghadapi situasi tak terduga di jalan raya.'
+                ]
+            }
+        };
+
+        const blogModal = document.getElementById('blog-modal');
+        const openBlogModal = (id) => {
+            const data = blogData[id];
+            if (!data) return;
+            const imgEl = document.getElementById('bm-image');
+            imgEl.onerror = () => applySvgFallback(imgEl, data.title, data.category);
+            imgEl.src = data.image;
+            imgEl.alt = data.title;
+            document.getElementById('bm-category').textContent = data.category;
+            document.getElementById('bm-date').textContent = data.date;
+            document.getElementById('bm-title').textContent = data.title;
+            document.getElementById('bm-content').innerHTML = data.paragraphs.map(p => `<p>${p}</p>`).join('');
+            const waText = encodeURIComponent(`Halo SPI Trans, saya baru membaca artikel "${data.title}" dan ingin berkonsultasi mengenai layanan Anda.`);
+            document.getElementById('bm-wa-link').href = `https://wa.me/62882000200812?text=${waText}`;
+            blogModal.classList.remove('hidden');
+            blogModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        };
+
+        document.querySelectorAll('.blog-read-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openBlogModal(btn.getAttribute('data-blog-id'));
+            });
+        });
+
+        // Tutup modal (tombol X, klik backdrop, dan tombol Escape)
+        const closeAllModals = () => {
+            [portfolioModal, blogModal].forEach(modal => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            });
+            document.body.style.overflow = '';
+        };
+
+        document.querySelectorAll('.modal-close').forEach(btn => btn.addEventListener('click', closeAllModals));
+        [portfolioModal, blogModal].forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeAllModals();
+            });
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeAllModals();
+        });
+
+        // ==========================================
+        // FORM ESTIMASI CEPAT & TOAST NOTIFICATION
+        // ==========================================
+        const estimateForm = document.getElementById('quick-estimate-form');
+        const toastEl = document.getElementById('toast-notification');
+        const toastMsg = document.getElementById('toast-message');
+        let toastTimer;
+
+        const showToast = (message) => {
+            toastMsg.textContent = message;
+            toastEl.classList.remove('hidden');
+            toastEl.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.add('hidden');
+                toastEl.classList.remove('flex');
+            }, 3500);
+        };
+
+        estimateForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('est-name').value.trim();
+            const phone = document.getElementById('est-phone').value.trim();
+            const service = document.getElementById('est-service').value;
+            const location = document.getElementById('est-location').value.trim();
+            const notes = document.getElementById('est-notes').value.trim();
+
+            if (!name || !location || !notes) {
+                showToast('Mohon lengkapi nama, lokasi, dan detail kebutuhan.');
+                return;
+            }
+
+            const lines = [
+                'Halo SPI Trans, saya ingin meminta estimasi / pemesanan:',
+                `• Nama: ${name}`,
+                phone ? `• No. WA/HP: ${phone}` : null,
+                `• Layanan: ${service}`,
+                `• Lokasi: ${location}`,
+                `• Detail Kebutuhan: ${notes}`
+            ].filter(Boolean);
+
+            const waUrl = `https://wa.me/62882000200812?text=${encodeURIComponent(lines.join('\n'))}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            showToast('Pesan siap dikirim! Membuka WhatsApp SPI Trans...');
+            estimateForm.reset();
+        });
+
+        // ==========================================
+        // ACCORDION FAQ INTERAKTIF
+        // ==========================================
+        document.querySelectorAll('.faq-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const item = trigger.closest('.faq-item');
+                const content = item.querySelector('.faq-content');
+                const icon = item.querySelector('.faq-icon');
+                const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+                // Tutup FAQ lain agar tetap rapi
+                document.querySelectorAll('.faq-item').forEach(other => {
+                    if (other !== item) {
+                        other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+                        other.querySelector('.faq-content').style.maxHeight = null;
+                        other.querySelector('.faq-icon').style.transform = 'rotate(0deg)';
+                        other.classList.remove('border-emergency-500/50', 'bg-white', 'shadow-sm');
+                    }
+                });
+
+                if (isOpen) {
+                    trigger.setAttribute('aria-expanded', 'false');
+                    content.style.maxHeight = null;
+                    icon.style.transform = 'rotate(0deg)';
+                    item.classList.remove('border-emergency-500/50', 'bg-white', 'shadow-sm');
+                } else {
+                    trigger.setAttribute('aria-expanded', 'true');
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.style.transform = 'rotate(45deg)';
+                    item.classList.add('border-emergency-500/50', 'bg-white', 'shadow-sm');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
